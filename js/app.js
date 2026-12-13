@@ -13,6 +13,7 @@ import * as pagDirectorio from './paginas/directorio.js';
 import * as pagViviendas from './paginas/viviendas.js';
 import * as pagEstructura from './paginas/estructura.js';
 import * as pagUsuarios from './paginas/usuarios.js';
+import * as pagReportes from './paginas/reportes.js';
 
 /* ------------------------------ Rutas ------------------------------ */
 
@@ -20,6 +21,7 @@ const RUTAS = {
   comunidades: { roles: ['superadmin'], render: pagComunidades.render },
   directorio:  { roles: ['superadmin', 'admin', 'residente'], requiereComunidad: true, render: pagDirectorio.render },
   viviendas:   { roles: ['admin', 'superadmin'], requiereComunidad: true, render: pagViviendas.render },
+  reportes:    { roles: ['admin', 'superadmin'], requiereComunidad: true, render: pagReportes.render },
   estructura:  { roles: ['admin', 'superadmin'], requiereComunidad: true, render: pagEstructura.render },
   usuarios:    { roles: ['admin', 'superadmin'], requiereComunidad: true, render: pagUsuarios.render },
 };
@@ -57,6 +59,7 @@ function construirMenu() {
       items.push(
         ['directorio', '📖 Directorio'],
         ['viviendas', '🏠 Viviendas'],
+        ['reportes', '📊 Reportes'],
         ['estructura', '🛣️ Estructura'],
         ['usuarios', '👥 Usuarios'],
       );
@@ -65,6 +68,7 @@ function construirMenu() {
     items.push(
       ['directorio', '📖 Directorio'],
       ['viviendas', '🏠 Viviendas'],
+      ['reportes', '📊 Reportes'],
       ['estructura', '🛣️ Estructura'],
       ['usuarios', '👥 Usuarios'],
     );
@@ -81,6 +85,13 @@ function construirMenu() {
     a.textContent = texto;
     nav.appendChild(a);
   });
+
+  const imgResidencial = document.getElementById('menu-imagen');
+  if (imgResidencial) {
+    imgResidencial.innerHTML = estado.comunidad && estado.comunidad.imagenUrl
+      ? `<img class="imagen-residencial-menu" src="${esc(estado.comunidad.imagenUrl)}" alt="Imagen del residencial">`
+      : '';
+  }
 
   const chip = document.getElementById('menu-comunidad');
   if (estado.comunidad && estado.comunidad.logoUrl) {

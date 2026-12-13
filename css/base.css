@@ -51,9 +51,23 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  /* Menú fijo: ocupa solo el alto de la pantalla y no se mueve al hacer
+     scroll; el bloque del usuario (abajo) queda siempre visible. */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  align-self: flex-start;
 }
 
-.menu-links { display: flex; flex-direction: column; gap: 4px; }
+.menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
 
 .link-menu {
   padding: 10px 12px;
@@ -88,6 +102,17 @@ html, body {
   border-radius: 4px;
   object-fit: cover;
   background: #fff;
+  flex-shrink: 0;
+}
+
+/* Imagen del residencial en el menú lateral (portada de la comunidad) */
+.imagen-residencial-menu {
+  width: 100%;
+  height: 104px;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radio-mini);
+  border: 1px solid #1e293b;
   flex-shrink: 0;
 }
 
@@ -178,10 +203,14 @@ html, body {
     align-items: center;
     gap: 8px;
     padding: 10px 12px;
+    position: static;
+    height: auto;
   }
-  .menu-links { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  .menu-links { flex-direction: row; flex-wrap: wrap; gap: 4px; flex: none; overflow-y: visible; }
   .link-menu { padding: 7px 10px; font-size: 13px; }
   .comunidad-chip { width: 100%; margin: 0; order: 5; }
+  #menu-imagen { width: 100%; order: 6; }
+  .imagen-residencial-menu { height: 120px; }
   .pie-menu { margin: 0; flex-direction: row; align-items: center; margin-left: auto; gap: 6px; }
   .usuario-info .correo-usuario { display: none; }
   .pie-menu .boton { width: auto; }

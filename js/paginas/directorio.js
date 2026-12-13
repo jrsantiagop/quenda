@@ -27,6 +27,7 @@ export async function render(cont, ctx) {
   const dirCorta = (v) => (esTorre ? `Apto ${v.numero || '—'}` : `Casa ${v.numero || '—'}`);
 
   cont.innerHTML = `
+    ${com.imagenUrl ? `<img class="imagen-residencial-portada" src="${esc(com.imagenUrl)}" alt="Imagen del residencial">` : ''}
     <div class="cabecera-pagina">
       <div class="cabecera-con-logo">
         ${com.logoUrl ? `<img class="logo-comunidad-grande" src="${esc(com.logoUrl)}" alt="">` : ''}

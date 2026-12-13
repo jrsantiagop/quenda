@@ -46,6 +46,7 @@ export async function render(cont, ctx) {
     const articulo = document.createElement('article');
     articulo.className = 'tarjeta-comunidad';
     articulo.innerHTML = `
+      ${c.imagenUrl ? `<img class="tc-imagen" src="${esc(c.imagenUrl)}" alt="Imagen del residencial">` : ''}
       <header class="tc-cab">
         <div>
           <h2 class="tc-nombre">${esc(c.nombre)}</h2>
@@ -101,6 +102,38 @@ async function administrar(comunidad) {
   }
 }
 
+/** Comprime una foto a JPEG (máx. ~1400 px por lado) para guardarla en la
+ *  comunidad sin acercarse al límite de tamaño de un documento de Firestore. */
+async function comprimirImagen(archivo) {
+  if (!archivo.type.startsWith('image/')) throw new Error('El archivo no es una imagen.');
+  const url = URL.createObjectURL(archivo);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+      im.src = url;
+    });
+    const intentos = [
+      { max: 1400, calidad: 0.82 },
+      { max: 1200, calidad: 0.7 },
+      { max: 960, calidad: 0.55 },
+    ];
+    for (const t of intentos) {
+      const escala = Math.min(1, t.max / img.naturalWidth, t.max / img.naturalHeight);
+      const lienzo = document.createElement('canvas');
+      lienzo.width = Math.max(1, Math.round(img.naturalWidth * escala));
+      lienzo.height = Math.max(1, Math.round(img.naturalHeight * escala));
+      lienzo.getContext('2d').drawImage(img, 0, 0, lienzo.width, lienzo.height);
+      const dataUrl = lienzo.toDataURL('image/jpeg', t.calidad);
+      if (dataUrl.length <= 900000) return dataUrl;
+    }
+    throw new Error('La imagen es demasiado grande incluso comprimida. Prueba una foto más liviana.');
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 function formulario(comunidad = null, cont, ctx) {
   const c = comunidad || {};
   const contenido = document.createElement('div');
@@ -131,6 +164,13 @@ function formulario(comunidad = null, cont, ctx) {
       <small class="texto-suave">Sube la imagen a tu hosting (o usa cualquier enlace https) y pega aquí la dirección. Se ve en el menú y en el directorio.</small>
     </div>
     <div class="campo campo-ancho">
+      <label>Imagen del residencial (foto, opcional)</label>
+      <input type="file" id="f-com-imagen-archivo" accept="image/*">
+      <small class="texto-suave">Sube una foto del residencial (se ajusta automáticamente). Se muestra como portada en el menú lateral y en el directorio.</small>
+      <img id="f-com-imagen-previa" class="com-imagen-previa ${c.imagenUrl ? '' : 'oculto'}" ${c.imagenUrl ? `src="${esc(c.imagenUrl)}"` : ''} alt="Imagen del residencial">
+      <button type="button" class="boton boton-mini boton-peligro" id="f-com-imagen-quitar" style="margin-top:8px" ${c.imagenUrl ? '' : 'hidden'}>Quitar imagen</button>
+    </div>
+    <div class="campo campo-ancho">
       <label class="label-check">
         <input type="checkbox" id="f-com-activa" ${c.activa !== false ? 'checked' : ''}>
         Comunidad activa (los administradores pueden entrar)
@@ -138,6 +178,34 @@ function formulario(comunidad = null, cont, ctx) {
     </div>`;
 
   const { pie, cerrar } = abrirModal({ titulo: comunidad ? 'Editar comunidad' : 'Nueva comunidad', contenido });
+
+  // Imagen del residencial: subir (con compresión), ver previa y quitar.
+  let imagenActual = c.imagenUrl || '';
+  const inputImagen = contenido.querySelector('#f-com-imagen-archivo');
+  const previaImagen = contenido.querySelector('#f-com-imagen-previa');
+  const btnQuitarImagen = contenido.querySelector('#f-com-imagen-quitar');
+  function pintarPrevia() {
+    if (imagenActual) previaImagen.src = imagenActual;
+    else previaImagen.removeAttribute('src');
+    previaImagen.classList.toggle('oculto', !imagenActual);
+    btnQuitarImagen.hidden = !imagenActual;
+  }
+  inputImagen.addEventListener('change', async () => {
+    const archivo = inputImagen.files[0];
+    if (!archivo) return;
+    try {
+      imagenActual = await comprimirImagen(archivo);
+      pintarPrevia();
+      toast('Imagen lista. Pulsa «Guardar» para aplicarla.');
+    } catch (err) {
+      toast(err.message || 'No se pudo cargar la imagen.', 'error');
+    }
+  });
+  btnQuitarImagen.addEventListener('click', () => {
+    imagenActual = '';
+    inputImagen.value = '';
+    pintarPrevia();
+  });
 
   const btnCancelar = document.createElement('button');
   btnCancelar.className = 'boton';
@@ -158,6 +226,7 @@ function formulario(comunidad = null, cont, ctx) {
       colorPrimario: contenido.querySelector('#f-com-primario').value,
       colorAcento: contenido.querySelector('#f-com-acento').value,
       logoUrl: contenido.querySelector('#f-com-logo').value.trim(),
+      imagenUrl: imagenActual,
       activa: contenido.querySelector('#f-com-activa').checked,
     };
     btnGuardar.disabled = true;
