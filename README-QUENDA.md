@@ -240,6 +240,11 @@ sin código se conservan con la opción "(sin código)".
 menos un teléfono** de los tres **y al menos un correo**; si falta algo, el
 guardado se bloquea con un aviso y el foco va al campo correspondiente.
 
+**Orden de visualización:** en viviendas «En renta» (con inquilino) se muestra
+primero al **inquilino** y después al propietario, tanto en el directorio como
+en el formulario de edición; sin inquilino, el propietario va primero. El
+Excel conserva su orden de columnas (propietario e inquilino) sin cambios.
+
 **En el directorio** los números son texto fijo (no enlaces `tel:` ni botón
 "Llamar"). El móvil muestra el logo oficial de WhatsApp y, si la persona tiene
 móvil, aparece el botón verde de WhatsApp (`wa.me`) con el logo original;

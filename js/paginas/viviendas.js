@@ -362,7 +362,7 @@ function formulario(v, { estructura, esTorre, cont, ctx }) {
       </select>
     </div>
 
-    <div class="grupo-campos campo-ancho">
+    <div class="grupo-campos campo-ancho" id="fv-seccion-propietario">
       <h4 class="titulo-grupo">👤 Propietario</h4>
       <div class="campo"><label>Nombre</label><input id="fv-p-nombre" value="${esc(datos.propietario.nombre)}"></div>
       ${campoTelefono('p', 'movil', datos.propietario.telefonos.movil, 'Móvil (WhatsApp)')}
@@ -474,9 +474,17 @@ function formulario(v, { estructura, esTorre, cont, ctx }) {
   contenido.querySelector('#fv-agregar-integrante-i').addEventListener('click', () => agregarFilaIntegrante(contenedorIntegrantesI));
 
   const seccionInq = contenido.querySelector('#fv-seccion-inquilino');
+  const seccionProp = contenido.querySelector('#fv-seccion-propietario');
   const selTipo = contenido.querySelector('#fv-tipo');
   function actualizarVisibilidad() {
-    seccionInq.style.display = selTipo.value === 'renta' ? '' : 'none';
+    const esRenta = selTipo.value === 'renta';
+    seccionInq.style.display = esRenta ? '' : 'none';
+    // Si la vivienda está en renta (hay inquilino), se visualiza primero al
+    // inquilino y después al propietario. En los demás tipos se conserva el
+    // orden original (propietario primero). Solo cambia el orden visual:
+    // el guardado lee por ID, así que ningún dato se altera.
+    if (esRenta) contenido.insertBefore(seccionInq, seccionProp);
+    else contenido.insertBefore(seccionProp, seccionInq);
   }
   selTipo.addEventListener('change', actualizarVisibilidad);
   actualizarVisibilidad();

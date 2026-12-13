@@ -145,7 +145,7 @@ export async function render(cont, ctx) {
     const principal = v.tipo === 'renta' && v.inquilino
       ? bloquePersona('Inquilino', v.inquilino, true)
       : bloquePersona('Propietario', v.propietario, true);
-    const secundario = v.tipo === 'renta'
+    const secundario = v.tipo === 'renta' && v.inquilino
       ? bloquePersona('Propietario', v.propietario, false)
       : '';
 
