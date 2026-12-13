@@ -4,8 +4,8 @@
 // La administración ve todo; los residentes ven la misma vista en modo consulta.
 // ============================================================================
 
-import { listEstructura, listViviendas, viviendaNormalizada } from '../db.js?v=20261213c';
-import { esc, iconoWhatsapp } from '../ui.js?v=20261213c';
+import { listEstructura, listViviendas, viviendaNormalizada } from '../db.js?v=20261213d';
+import { esc, iconoWhatsapp } from '../ui.js?v=20261213d';
 
 export async function render(cont, ctx) {
   const com = ctx.comunidad;
@@ -27,7 +27,6 @@ export async function render(cont, ctx) {
   const dirCorta = (v) => (esTorre ? `Apto ${v.numero || '—'}` : `Casa ${v.numero || '—'}`);
 
   cont.innerHTML = `
-    ${com.imagenUrl ? `<img class="imagen-residencial-portada" src="${esc(com.imagenUrl)}" alt="Imagen del residencial" style="object-fit:${com.imagenFit === 'contain' ? 'contain' : 'cover'}">` : ''}
     <div class="cabecera-pagina">
       <div class="cabecera-con-logo">
         ${com.logoUrl ? `<img class="logo-comunidad-grande" src="${esc(com.logoUrl)}" alt="">` : ''}

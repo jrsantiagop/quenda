@@ -27,7 +27,7 @@ y aislamiento de permisos (el residente no ve notas internas ni administración)
 - [x] **Directorio de solo lectura**: los números son texto fijo (sin enlaces ni botón "Llamar"); botón verde de **WhatsApp** (logo oficial) solo cuando hay móvil, y botón de Correo
 - [x] **Logo QUENDA** (PNG oficial con transparencia) en login, menú y favicon + crédito «Diseñada por PC Supportnet»
 - [x] **Logo propio del residencial** (URL de imagen) en el menú y cabecera del directorio
-- [x] **Imagen del residencial** (foto subida desde el formulario de la comunidad, comprimida automáticamente) como portada en el menú lateral, el directorio y la tarjeta de la comunidad; se puede quitar y elegir su presentación: «Portada» (recortada, para fotos) o «Completa» (sin recortar, para logos)
+- [x] **Imagen del residencial** (foto subida desde el formulario de la comunidad, comprimida automáticamente) que se muestra **solo en el menú lateral** (columna izquierda), para no quitar espacio de visión en el directorio; se puede quitar y elegir su presentación: «Portada» (recortada, para fotos) o «Completa» (sin recortar, para logos)
 - [x] **Menú lateral fijo** en escritorio: la sección del usuario (nombre, «Reestablecer mi clave», «Cerrar sesión» y crédito) siempre queda visible al hacer scroll
 - [x] **Reportes por ocupación** (solo administración): filtra viviendas ocupadas por el propietario, ocupadas por inquilino, vacías e inactivas (combinable con calle/torre y búsqueda) y descarga el reporte filtrado en Excel. El botón **Exportar de Viviendas** abre el mismo filtro antes de descargar
 - [x] **Segundo administrador**: un admin puede crear más admins de su propia comunidad

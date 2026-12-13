@@ -3,8 +3,8 @@
 // Gestiona las calles o torres según el tipo configurado de la comunidad.
 // ============================================================================
 
-import { listEstructura, saveEstructuraItem, deleteEstructuraItem, listViviendas } from '../db.js?v=20261213c';
-import { esc, toast, abrirModal, confirmar } from '../ui.js?v=20261213c';
+import { listEstructura, saveEstructuraItem, deleteEstructuraItem, listViviendas } from '../db.js?v=20261213d';
+import { esc, toast, abrirModal, confirmar } from '../ui.js?v=20261213d';
 
 export async function render(cont, ctx) {
   const com = ctx.comunidad;

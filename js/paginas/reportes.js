@@ -6,9 +6,9 @@
 // con las mismas columnas del directorio.
 // ============================================================================
 
-import { listEstructura, listViviendas, viviendaNormalizada } from '../db.js?v=20261213c';
-import { esc, toast } from '../ui.js?v=20261213c';
-import { descargarExcel } from '../exportar.js?v=20261213c';
+import { listEstructura, listViviendas, viviendaNormalizada } from '../db.js?v=20261213d';
+import { esc, toast } from '../ui.js?v=20261213d';
+import { descargarExcel } from '../exportar.js?v=20261213d';
 
 export const CATEGORIAS = [
   { clave: 'propia', texto: 'Ocupada por el propietario', badge: 'badge-ok', etiqueta: 'Propia' },

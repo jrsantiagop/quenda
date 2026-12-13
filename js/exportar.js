@@ -7,7 +7,7 @@
 /* con estas mismas columnas (la plantilla las documenta).              */
 /* ==================================================================== */
 
-import { partirTelefono, digitosEsperados, CODIGO_DEFECTO } from './paises.js?v=20261213c';
+import { partirTelefono, digitosEsperados, CODIGO_DEFECTO } from './paises.js?v=20261213d';
 
 /** Descarga un texto como archivo en el navegador. */
 export function descargarArchivo(nombre, contenido, tipoMime) {

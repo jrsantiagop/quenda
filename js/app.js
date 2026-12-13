@@ -4,16 +4,16 @@
 // tema de la comunidad activa y permisos de cada vista.
 // ============================================================================
 
-import { MODO, onAuthChange, getComunidad, logout, cambiarMiClave } from './db.js?v=20261213c';
-import { estado, suscribir, idComunidadRecordada } from './estado.js?v=20261213c';
-import { montarLogin } from './auth.js?v=20261213c';
-import { toast, esc, abrirModal } from './ui.js?v=20261213c';
-import * as pagComunidades from './paginas/comunidades.js?v=20261213c';
-import * as pagDirectorio from './paginas/directorio.js?v=20261213c';
-import * as pagViviendas from './paginas/viviendas.js?v=20261213c';
-import * as pagEstructura from './paginas/estructura.js?v=20261213c';
-import * as pagUsuarios from './paginas/usuarios.js?v=20261213c';
-import * as pagReportes from './paginas/reportes.js?v=20261213c';
+import { MODO, onAuthChange, getComunidad, logout, cambiarMiClave } from './db.js?v=20261213d';
+import { estado, suscribir, idComunidadRecordada } from './estado.js?v=20261213d';
+import { montarLogin } from './auth.js?v=20261213d';
+import { toast, esc, abrirModal } from './ui.js?v=20261213d';
+import * as pagComunidades from './paginas/comunidades.js?v=20261213d';
+import * as pagDirectorio from './paginas/directorio.js?v=20261213d';
+import * as pagViviendas from './paginas/viviendas.js?v=20261213d';
+import * as pagEstructura from './paginas/estructura.js?v=20261213d';
+import * as pagUsuarios from './paginas/usuarios.js?v=20261213d';
+import * as pagReportes from './paginas/reportes.js?v=20261213d';
 
 /* ------------------------------ Rutas ------------------------------ */
 
