@@ -4,8 +4,8 @@
 // La administración ve todo; los residentes ven la misma vista en modo consulta.
 // ============================================================================
 
-import { listEstructura, listViviendas, viviendaNormalizada } from '../db.js';
-import { esc, iconoWhatsapp } from '../ui.js';
+import { listEstructura, listViviendas, viviendaNormalizada } from '../db.js?v=20261213b';
+import { esc, iconoWhatsapp } from '../ui.js?v=20261213b';
 
 export async function render(cont, ctx) {
   const com = ctx.comunidad;

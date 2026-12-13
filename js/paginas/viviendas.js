@@ -4,10 +4,11 @@
 // (casas en renta), integrantes del hogar y contacto de emergencia.
 // ============================================================================
 
-import { listEstructura, listViviendas, saveVivienda, deleteVivienda, viviendaNormalizada, exportarComunidad } from '../db.js';
-import { esc, toast, abrirModal, confirmar, iconoWhatsapp } from '../ui.js';
-import { descargarArchivo, slug, fechaCorta, descargarExcel, descargarPlantilla, leerArchivoImport, analizarImportacion } from '../exportar.js';
-import { partirTelefono, htmlOpcionesPais, digitosEsperados, paisDe } from '../paises.js';
+import { listEstructura, listViviendas, saveVivienda, deleteVivienda, viviendaNormalizada, exportarComunidad } from '../db.js?v=20261213b';
+import { esc, toast, abrirModal, confirmar, iconoWhatsapp } from '../ui.js?v=20261213b';
+import { descargarArchivo, slug, fechaCorta, descargarExcel, descargarPlantilla, leerArchivoImport, analizarImportacion } from '../exportar.js?v=20261213b';
+import { partirTelefono, htmlOpcionesPais, digitosEsperados, paisDe } from '../paises.js?v=20261213b';
+import { CATEGORIAS, categoriaDe } from './reportes.js?v=20261213b';
 
 export async function render(cont, ctx) {
   const com = ctx.comunidad;
@@ -33,7 +34,7 @@ export async function render(cont, ctx) {
         <p class="subtitulo">${viviendas.length} viviendas registradas.</p>
       </div>
       <div class="cabecera-acciones">
-        <button class="boton" id="btn-export-xlsx" title="Descarga el directorio como Excel (.xlsx): cada dato en su columna y fila">⬇️ Exportar</button>
+        <button class="boton" id="btn-export-xlsx" title="Descarga el directorio como Excel (.xlsx) filtrado por tipo de ocupación">⬇️ Exportar</button>
         <button class="boton" id="btn-importar" title="Crea o actualiza viviendas desde un archivo .xlsx o .csv, con revisión previa">📥 Importar</button>
         <button class="boton" id="btn-plantilla" title="Descarga la plantilla .xlsx con las columnas exactas y ejemplos">📝 Plantilla</button>
         <button class="boton" id="btn-export-json" title="Descarga un respaldo completo de la comunidad (JSON)">🗄️ Respaldo</button>
@@ -135,20 +136,60 @@ export async function render(cont, ctx) {
   aplicar();
 
   // --- Exportación / importación / respaldos -------------------------------------
-  cont.querySelector('#btn-export-xlsx').addEventListener('click', async (e) => {
-    const btn = e.currentTarget;
-    btn.disabled = true;
-    try {
-      // Excel con TODAS las viviendas (activas e inactivas), normalizadas.
+
+  // Exportar con filtro: se eligen los tipos de ocupación (propietario,
+  // inquilino, vacante, inactiva) y el Excel solo trae esas viviendas.
+  // Es la misma pantalla que 📊 Reportes, en formato rápido (solo admin).
+  function modalExportar() {
+    const contenido = document.createElement('div');
+    contenido.className = 'form-grid';
+    contenido.innerHTML = `
+      <div class="campo campo-ancho">
+        <p style="margin:0">Marca qué viviendas incluir en el Excel según la ocupación. Las demás no se descargan.</p>
+      </div>
+      <div class="campo campo-ancho">
+        ${CATEGORIAS.map((c) => `
+          <label class="label-check">
+            <input type="checkbox" class="ex-tipo" value="${c.clave}" ${c.clave === 'inactiva' ? '' : 'checked'}>
+            ${esc(c.texto)}
+          </label>`).join('')}
+      </div>`;
+
+    const { pie, cerrar } = abrirModal({ titulo: 'Exportar directorio', contenido, ancho: 440 });
+
+    const btnCancelar = document.createElement('button');
+    btnCancelar.type = 'button';
+    btnCancelar.className = 'boton';
+    btnCancelar.textContent = 'Cancelar';
+    btnCancelar.addEventListener('click', cerrar);
+
+    const btnDescargar = document.createElement('button');
+    btnDescargar.type = 'button';
+    btnDescargar.className = 'boton boton-primario';
+    btnDescargar.textContent = '⬇️ Descargar Excel';
+    btnDescargar.addEventListener('click', async () => {
+      const marcados = new Set([...contenido.querySelectorAll('.ex-tipo:checked')].map((c) => c.value));
+      if (!marcados.size) { toast('Marca al menos un tipo de ocupación.', 'error'); return; }
       const todas = viviendasRaw.map(viviendaNormalizada);
-      await descargarExcel({ comunidad: com.nombre, estructura, viviendas: todas });
-      toast('Directorio Excel descargado', 'ok');
-    } catch (err) {
-      toast(err.message || 'No se pudo generar el Excel.', 'error');
-    } finally {
-      btn.disabled = false;
-    }
-  });
+      const filtradas = todas.filter((v) => marcados.has(categoriaDe(v)));
+      if (!filtradas.length) { toast('No hay viviendas de los tipos marcados.', 'error'); return; }
+      btnDescargar.disabled = true;
+      btnDescargar.textContent = 'Generando…';
+      try {
+        await descargarExcel({ comunidad: com.nombre, estructura, viviendas: filtradas });
+        cerrar();
+        toast(`Excel descargado (${filtradas.length} de ${todas.length} viviendas)`, 'ok');
+      } catch (err) {
+        toast(err.message || 'No se pudo generar el Excel.', 'error');
+        btnDescargar.disabled = false;
+        btnDescargar.textContent = '⬇️ Descargar Excel';
+      }
+    });
+
+    pie.append(btnCancelar, btnDescargar);
+  }
+
+  cont.querySelector('#btn-export-xlsx').addEventListener('click', () => modalExportar());
 
   cont.querySelector('#btn-plantilla').addEventListener('click', async (e) => {
     const btn = e.currentTarget;

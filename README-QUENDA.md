@@ -29,7 +29,7 @@ y aislamiento de permisos (el residente no ve notas internas ni administración)
 - [x] **Logo propio del residencial** (URL de imagen) en el menú y cabecera del directorio
 - [x] **Imagen del residencial** (foto subida desde el formulario de la comunidad, comprimida automáticamente) como portada en el menú lateral, el directorio y la tarjeta de la comunidad; se puede quitar
 - [x] **Menú lateral fijo** en escritorio: la sección del usuario (nombre, «Reestablecer mi clave», «Cerrar sesión» y crédito) siempre queda visible al hacer scroll
-- [x] **Reportes por ocupación** (solo administración): filtra viviendas ocupadas por el propietario, ocupadas por inquilino, vacías e inactivas (combinable con calle/torre y búsqueda) y descarga el reporte filtrado en Excel
+- [x] **Reportes por ocupación** (solo administración): filtra viviendas ocupadas por el propietario, ocupadas por inquilino, vacías e inactivas (combinable con calle/torre y búsqueda) y descarga el reporte filtrado en Excel. El botón **Exportar de Viviendas** abre el mismo filtro antes de descargar
 - [x] **Segundo administrador**: un admin puede crear más admins de su propia comunidad
 - [x] **Editar cuentas (✏️)**: superadmin edita nombre, rol y comunidad de cualquiera; el admin edita las de su comunidad (solo nombre). Nadie cambia su propio rol
 - [x] **Reestablecer mi clave de acceso (🔑)**: cada persona cambia su propia clave desde el menú (confirmando la actual); claves temporales ya no dependen del superadmin

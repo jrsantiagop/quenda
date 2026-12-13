@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // QUENDA — Usuarios y cuentas (administración)
 // El administrador crea cuentas para su comunidad (residentes);
 // el superadministrador también puede crear administradores.
@@ -7,8 +7,8 @@
 // superadmin — lo fuerza también las reglas de Firestore).
 // ============================================================================
 
-import { listUsuarios, saveUsuario, updateUsuario, setUsuarioActivo, deleteUsuarioDoc, listComunidades } from '../db.js';
-import { esc, toast, abrirModal, confirmar } from '../ui.js';
+import { listUsuarios, saveUsuario, updateUsuario, setUsuarioActivo, deleteUsuarioDoc, listComunidades } from '../db.js?v=20261213b';
+import { esc, toast, abrirModal, confirmar } from '../ui.js?v=20261213b';
 
 export async function render(cont, ctx) {
   const esSuper = ctx.usuario.rol === 'superadmin';

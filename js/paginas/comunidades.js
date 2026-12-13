@@ -3,10 +3,10 @@
 // Crear/editar comunidades y entrar a administrar una de ellas.
 // ============================================================================
 
-import { listComunidades, saveComunidad, listViviendas, listUsuarios, listEstructura, exportarTodo } from '../db.js';
-import { elegirComunidad } from '../estado.js';
-import { esc, toast, abrirModal } from '../ui.js';
-import { descargarArchivo, fechaCorta } from '../exportar.js';
+import { listComunidades, saveComunidad, listViviendas, listUsuarios, listEstructura, exportarTodo } from '../db.js?v=20261213b';
+import { elegirComunidad } from '../estado.js?v=20261213b';
+import { esc, toast, abrirModal } from '../ui.js?v=20261213b';
+import { descargarArchivo, fechaCorta } from '../exportar.js?v=20261213b';
 
 export async function render(cont, ctx) {
   const [comunidades, usuarios] = await Promise.all([listComunidades(), listUsuarios()]);
@@ -159,16 +159,16 @@ function formulario(comunidad = null, cont, ctx) {
       <input type="color" id="f-com-acento" value="${esc(c.colorAcento || '#e08a2e')}">
     </div>
     <div class="campo campo-ancho">
-      <label>Logo del residencial (URL de imagen, opcional)</label>
-      <input id="f-com-logo" value="${esc(c.logoUrl || '')}" placeholder="https://mi-sitio.cl/logo.png">
-      <small class="texto-suave">Sube la imagen a tu hosting (o usa cualquier enlace https) y pega aquí la dirección. Se ve en el menú y en el directorio.</small>
-    </div>
-    <div class="campo campo-ancho">
-      <label>Imagen del residencial (foto, opcional)</label>
+      <label>📷 Imagen del residencial (foto, opcional)</label>
       <input type="file" id="f-com-imagen-archivo" accept="image/*">
-      <small class="texto-suave">Sube una foto del residencial (se ajusta automáticamente). Se muestra como portada en el menú lateral y en el directorio.</small>
+      <small class="texto-suave">Elige una foto del residencial desde tu computadora o celular (se ajusta automáticamente). Se muestra como portada en el menú lateral y en el directorio.</small>
       <img id="f-com-imagen-previa" class="com-imagen-previa ${c.imagenUrl ? '' : 'oculto'}" ${c.imagenUrl ? `src="${esc(c.imagenUrl)}"` : ''} alt="Imagen del residencial">
       <button type="button" class="boton boton-mini boton-peligro" id="f-com-imagen-quitar" style="margin-top:8px" ${c.imagenUrl ? '' : 'hidden'}>Quitar imagen</button>
+    </div>
+    <div class="campo campo-ancho">
+      <label>Logo del residencial (URL de imagen, opcional)</label>
+      <input id="f-com-logo" value="${esc(c.logoUrl || '')}" placeholder="https://mi-sitio.cl/logo.png">
+      <small class="texto-suave">Solo para el logo pequeño: pega un enlace https a la imagen. La foto del residencial se sube con el campo de arriba.</small>
     </div>
     <div class="campo campo-ancho">
       <label class="label-check">

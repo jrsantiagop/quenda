@@ -6,18 +6,18 @@
 // con las mismas columnas del directorio.
 // ============================================================================
 
-import { listEstructura, listViviendas, viviendaNormalizada } from '../db.js';
-import { esc, toast } from '../ui.js';
-import { descargarExcel } from '../exportar.js';
+import { listEstructura, listViviendas, viviendaNormalizada } from '../db.js?v=20261213b';
+import { esc, toast } from '../ui.js?v=20261213b';
+import { descargarExcel } from '../exportar.js?v=20261213b';
 
-const CATEGORIAS = [
+export const CATEGORIAS = [
   { clave: 'propia', texto: 'Ocupada por el propietario', badge: 'badge-ok', etiqueta: 'Propia' },
   { clave: 'renta', texto: 'Ocupada por inquilino (en renta)', badge: 'badge-renta', etiqueta: 'En renta' },
   { clave: 'vacante', texto: 'Vacía (vacante)', badge: 'badge-gris', etiqueta: 'Vacante' },
   { clave: 'inactiva', texto: 'Inactiva', badge: 'badge-error', etiqueta: 'Inactiva' },
 ];
 
-function categoriaDe(v) {
+export function categoriaDe(v) {
   if (!v.activo) return 'inactiva';
   if (v.tipo === 'renta') return 'renta';
   if (v.tipo === 'vacante') return 'vacante';
