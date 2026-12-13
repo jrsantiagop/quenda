@@ -10,7 +10,7 @@
 // Firebase directamente. Igual la lógica, cambia solo la capa.
 // ============================================================================
 
-import { FIREBASE_CONFIG } from './firebase-config.js?v=20261213b';
+import { FIREBASE_CONFIG } from './firebase-config.js?v=20261213c';
 
 const apiKey = FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey ? String(FIREBASE_CONFIG.apiKey).trim() : '';
 export const MODO = apiKey && !apiKey.startsWith('TU_') ? 'firebase' : 'demo';

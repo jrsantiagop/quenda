@@ -3,10 +3,10 @@
 // Crear/editar comunidades y entrar a administrar una de ellas.
 // ============================================================================
 
-import { listComunidades, saveComunidad, listViviendas, listUsuarios, listEstructura, exportarTodo } from '../db.js?v=20261213b';
-import { elegirComunidad } from '../estado.js?v=20261213b';
-import { esc, toast, abrirModal } from '../ui.js?v=20261213b';
-import { descargarArchivo, fechaCorta } from '../exportar.js?v=20261213b';
+import { listComunidades, saveComunidad, listViviendas, listUsuarios, listEstructura, exportarTodo } from '../db.js?v=20261213c';
+import { elegirComunidad } from '../estado.js?v=20261213c';
+import { esc, toast, abrirModal } from '../ui.js?v=20261213c';
+import { descargarArchivo, fechaCorta } from '../exportar.js?v=20261213c';
 
 export async function render(cont, ctx) {
   const [comunidades, usuarios] = await Promise.all([listComunidades(), listUsuarios()]);
@@ -46,7 +46,7 @@ export async function render(cont, ctx) {
     const articulo = document.createElement('article');
     articulo.className = 'tarjeta-comunidad';
     articulo.innerHTML = `
-      ${c.imagenUrl ? `<img class="tc-imagen" src="${esc(c.imagenUrl)}" alt="Imagen del residencial">` : ''}
+      ${c.imagenUrl ? `<img class="tc-imagen" src="${esc(c.imagenUrl)}" alt="Imagen del residencial" style="object-fit:${c.imagenFit === 'contain' ? 'contain' : 'cover'};background:#fff">` : ''}
       <header class="tc-cab">
         <div>
           <h2 class="tc-nombre">${esc(c.nombre)}</h2>
@@ -166,6 +166,14 @@ function formulario(comunidad = null, cont, ctx) {
       <button type="button" class="boton boton-mini boton-peligro" id="f-com-imagen-quitar" style="margin-top:8px" ${c.imagenUrl ? '' : 'hidden'}>Quitar imagen</button>
     </div>
     <div class="campo campo-ancho">
+      <label>Presentación de la imagen en el encabezado</label>
+      <select id="f-com-imagen-fit">
+        <option value="cover" ${c.imagenFit !== 'contain' ? 'selected' : ''}>Portada (recorta los bordes, ideal para fotos)</option>
+        <option value="contain" ${c.imagenFit === 'contain' ? 'selected' : ''}>Completa (sin recortar, ideal para logos)</option>
+      </select>
+      <small class="texto-suave">Si tu imagen es el logo del residencial, elige «Completa» para que no se corte en el directorio.</small>
+    </div>
+    <div class="campo campo-ancho">
       <label>Logo del residencial (URL de imagen, opcional)</label>
       <input id="f-com-logo" value="${esc(c.logoUrl || '')}" placeholder="https://mi-sitio.cl/logo.png">
       <small class="texto-suave">Solo para el logo pequeño: pega un enlace https a la imagen. La foto del residencial se sube con el campo de arriba.</small>
@@ -227,6 +235,7 @@ function formulario(comunidad = null, cont, ctx) {
       colorAcento: contenido.querySelector('#f-com-acento').value,
       logoUrl: contenido.querySelector('#f-com-logo').value.trim(),
       imagenUrl: imagenActual,
+      imagenFit: contenido.querySelector('#f-com-imagen-fit').value,
       activa: contenido.querySelector('#f-com-activa').checked,
     };
     btnGuardar.disabled = true;

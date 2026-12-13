@@ -4,16 +4,16 @@
 // tema de la comunidad activa y permisos de cada vista.
 // ============================================================================
 
-import { MODO, onAuthChange, getComunidad, logout, cambiarMiClave } from './db.js?v=20261213b';
-import { estado, suscribir, idComunidadRecordada } from './estado.js?v=20261213b';
-import { montarLogin } from './auth.js?v=20261213b';
-import { toast, esc, abrirModal } from './ui.js?v=20261213b';
-import * as pagComunidades from './paginas/comunidades.js?v=20261213b';
-import * as pagDirectorio from './paginas/directorio.js?v=20261213b';
-import * as pagViviendas from './paginas/viviendas.js?v=20261213b';
-import * as pagEstructura from './paginas/estructura.js?v=20261213b';
-import * as pagUsuarios from './paginas/usuarios.js?v=20261213b';
-import * as pagReportes from './paginas/reportes.js?v=20261213b';
+import { MODO, onAuthChange, getComunidad, logout, cambiarMiClave } from './db.js?v=20261213c';
+import { estado, suscribir, idComunidadRecordada } from './estado.js?v=20261213c';
+import { montarLogin } from './auth.js?v=20261213c';
+import { toast, esc, abrirModal } from './ui.js?v=20261213c';
+import * as pagComunidades from './paginas/comunidades.js?v=20261213c';
+import * as pagDirectorio from './paginas/directorio.js?v=20261213c';
+import * as pagViviendas from './paginas/viviendas.js?v=20261213c';
+import * as pagEstructura from './paginas/estructura.js?v=20261213c';
+import * as pagUsuarios from './paginas/usuarios.js?v=20261213c';
+import * as pagReportes from './paginas/reportes.js?v=20261213c';
 
 /* ------------------------------ Rutas ------------------------------ */
 
@@ -89,7 +89,7 @@ function construirMenu() {
   const imgResidencial = document.getElementById('menu-imagen');
   if (imgResidencial) {
     imgResidencial.innerHTML = estado.comunidad && estado.comunidad.imagenUrl
-      ? `<img class="imagen-residencial-menu" src="${esc(estado.comunidad.imagenUrl)}" alt="Imagen del residencial">`
+      ? `<img class="imagen-residencial-menu" src="${esc(estado.comunidad.imagenUrl)}" alt="Imagen del residencial" style="object-fit:${estado.comunidad.imagenFit === 'contain' ? 'contain' : 'cover'};background:#fff">`
       : '';
   }
 

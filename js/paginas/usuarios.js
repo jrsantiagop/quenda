@@ -7,8 +7,8 @@
 // superadmin — lo fuerza también las reglas de Firestore).
 // ============================================================================
 
-import { listUsuarios, saveUsuario, updateUsuario, setUsuarioActivo, deleteUsuarioDoc, listComunidades } from '../db.js?v=20261213b';
-import { esc, toast, abrirModal, confirmar } from '../ui.js?v=20261213b';
+import { listUsuarios, saveUsuario, updateUsuario, setUsuarioActivo, deleteUsuarioDoc, listComunidades } from '../db.js?v=20261213c';
+import { esc, toast, abrirModal, confirmar } from '../ui.js?v=20261213c';
 
 export async function render(cont, ctx) {
   const esSuper = ctx.usuario.rol === 'superadmin';

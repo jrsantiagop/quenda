@@ -4,8 +4,8 @@
 // de prueba para que puedas entrar con un clic.
 // ============================================================================
 
-import { MODO, login, restablecerClave } from './db.js?v=20261213b';
-import { abrirModal } from './ui.js?v=20261213b';
+import { MODO, login, restablecerClave } from './db.js?v=20261213c';
+import { abrirModal } from './ui.js?v=20261213c';
 
 const CUENTAS_DEMO = [
   { correo: 'super@demo.com', etiqueta: 'Superadmin — ve todas las comunidades' },

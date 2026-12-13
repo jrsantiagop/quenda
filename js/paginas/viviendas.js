@@ -4,11 +4,11 @@
 // (casas en renta), integrantes del hogar y contacto de emergencia.
 // ============================================================================
 
-import { listEstructura, listViviendas, saveVivienda, deleteVivienda, viviendaNormalizada, exportarComunidad } from '../db.js?v=20261213b';
-import { esc, toast, abrirModal, confirmar, iconoWhatsapp } from '../ui.js?v=20261213b';
-import { descargarArchivo, slug, fechaCorta, descargarExcel, descargarPlantilla, leerArchivoImport, analizarImportacion } from '../exportar.js?v=20261213b';
-import { partirTelefono, htmlOpcionesPais, digitosEsperados, paisDe } from '../paises.js?v=20261213b';
-import { CATEGORIAS, categoriaDe } from './reportes.js?v=20261213b';
+import { listEstructura, listViviendas, saveVivienda, deleteVivienda, viviendaNormalizada, exportarComunidad } from '../db.js?v=20261213c';
+import { esc, toast, abrirModal, confirmar, iconoWhatsapp } from '../ui.js?v=20261213c';
+import { descargarArchivo, slug, fechaCorta, descargarExcel, descargarPlantilla, leerArchivoImport, analizarImportacion } from '../exportar.js?v=20261213c';
+import { partirTelefono, htmlOpcionesPais, digitosEsperados, paisDe } from '../paises.js?v=20261213c';
+import { CATEGORIAS, categoriaDe } from './reportes.js?v=20261213c';
 
 export async function render(cont, ctx) {
   const com = ctx.comunidad;
